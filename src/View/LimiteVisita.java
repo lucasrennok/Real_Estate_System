@@ -25,7 +25,7 @@ import javax.swing.JTextField;
 
 /**
  *
- * @author lucas
+ * @author lucasrennok
  */
 public class LimiteVisita extends JFrame implements ActionListener{
     

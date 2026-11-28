@@ -23,7 +23,7 @@ import javax.swing.event.ListSelectionListener;
 
 /**
  *
- * @author lucas
+ * @author lucasrennok
  */
 public class LimiteConPropostas extends JFrame implements ActionListener{
     private ControlePrincipal ctrPrincipal;

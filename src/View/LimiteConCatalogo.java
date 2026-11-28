@@ -26,7 +26,7 @@ import javax.swing.event.ListSelectionListener;
 
 /**
  *
- * @author lucas
+ * @author lucasrennok
  */
 public class LimiteConCatalogo extends JFrame implements ActionListener{
     private ControlePrincipal ctrPrincipal;

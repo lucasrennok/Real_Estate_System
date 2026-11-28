@@ -18,7 +18,7 @@ import javax.swing.JTextField;
 
 /**
  *
- * @author lucas
+ * @author lucasrennok
  */
 public class LimiteCadVendedor extends JFrame implements ActionListener{
     private ControlePrincipal ctrPrincipal;

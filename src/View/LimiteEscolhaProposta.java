@@ -23,7 +23,7 @@ import javax.swing.JTextArea;
 
 /**
  *
- * @author lucas
+ * @author lucasrennok
  */
 public class LimiteEscolhaProposta extends JFrame implements ActionListener{
 

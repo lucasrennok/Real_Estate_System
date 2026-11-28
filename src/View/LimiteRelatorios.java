@@ -30,7 +30,7 @@ import javax.swing.JTextField;
 
 /**
  *
- * @author lucas
+ * @author lucasrennok
  */
 public class LimiteRelatorios extends JFrame implements ActionListener{
     

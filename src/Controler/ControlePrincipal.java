@@ -32,7 +32,7 @@ import javax.swing.JOptionPane;
 
 /**
  *
- * @author lucas
+ * @author lucasrennok
  */
 public class ControlePrincipal {
     

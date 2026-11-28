@@ -25,7 +25,7 @@ import javax.swing.JTextField;
 
 /**
  *
- * @author lucas
+ * @author lucasrennok
  */
 public class LimiteProposta extends JFrame implements ActionListener{
     

@@ -20,7 +20,7 @@ import javax.swing.JTextField;
 
 /**
  *
- * @author lucas
+ * @author lucasrennok
  */
 public class LimiteCadCorretor extends JFrame implements ActionListener{
     

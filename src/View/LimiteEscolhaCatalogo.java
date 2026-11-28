@@ -24,7 +24,7 @@ import javax.swing.JTextField;
 
 /**
  *
- * @author lucas
+ * @author lucasrennok
  */
 public class LimiteEscolhaCatalogo extends JFrame implements ActionListener{
     private ControlePrincipal ctrPrincipal;

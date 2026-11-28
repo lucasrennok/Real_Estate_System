@@ -31,7 +31,7 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
  *
- * @author lucas
+ * @author lucasrennok
  */
 public class LimitePrincipal extends JFrame implements WindowListener{
     private ControlePrincipal ctrPrincipal;
