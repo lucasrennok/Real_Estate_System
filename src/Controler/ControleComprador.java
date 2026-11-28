@@ -9,6 +9,7 @@ import Model.Comprador;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.ObjectInputStream;
+import Model.SafeObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -16,7 +17,7 @@ import javax.swing.JOptionPane;
 
 /**
  *
- * @author lucas
+ * @author lucasrennok
  */
 public class ControleComprador{
     private ArrayList<Comprador> listaComprador = new ArrayList<Comprador>();
@@ -46,7 +47,7 @@ public class ControleComprador{
         //Parada com arquivo
         try{
             FileInputStream arquivo = new FileInputStream("compradores.tmp");
-            ObjectInputStream leArq = new ObjectInputStream(arquivo);
+            ObjectInputStream leArq = new SafeObjectInputStream(arquivo);
             listaComprador = (ArrayList<Comprador>) leArq.readObject();
             leArq.close();
         }catch(Exception ex){

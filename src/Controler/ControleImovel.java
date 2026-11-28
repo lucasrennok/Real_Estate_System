@@ -14,6 +14,7 @@ import Model.Visita;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.ObjectInputStream;
+import Model.SafeObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -23,7 +24,7 @@ import javax.swing.JOptionPane;
 
 /**
  *
- * @author lucas
+ * @author lucasrennok
  */
 public class ControleImovel {
     private ArrayList<Imovel> listaImovel = new ArrayList<Imovel>();
@@ -489,42 +490,42 @@ public class ControleImovel {
         //Parada com arquivo
         try{
             FileInputStream arquivo = new FileInputStream("imoveis.tmp");
-            ObjectInputStream leArq = new ObjectInputStream(arquivo);
+            ObjectInputStream leArq = new SafeObjectInputStream(arquivo);
             listaImovel = (ArrayList<Imovel>) leArq.readObject();
             leArq.close();
             
             arquivo = new FileInputStream("imoveisLote.tmp");
-            leArq = new ObjectInputStream(arquivo);
+            leArq = new SafeObjectInputStream(arquivo);
             listaImovelLote = (ArrayList<Imovel>) leArq.readObject();
             leArq.close();
             
             arquivo = new FileInputStream("imoveisCasa.tmp");
-            leArq = new ObjectInputStream(arquivo);
+            leArq = new SafeObjectInputStream(arquivo);
             listaImovelCasa = (ArrayList<Imovel>) leArq.readObject();
             leArq.close();
             
             arquivo = new FileInputStream("imoveisApto.tmp");
-            leArq = new ObjectInputStream(arquivo);
+            leArq = new SafeObjectInputStream(arquivo);
             listaImovelApto = (ArrayList<Imovel>) leArq.readObject();
             leArq.close();
             
             arquivo = new FileInputStream("imoveisSala.tmp");
-            leArq = new ObjectInputStream(arquivo);
+            leArq = new SafeObjectInputStream(arquivo);
             listaImovelSala = (ArrayList<Imovel>) leArq.readObject();
             leArq.close();
             
             arquivo = new FileInputStream("imoveisRural.tmp");
-            leArq = new ObjectInputStream(arquivo);
+            leArq = new SafeObjectInputStream(arquivo);
             listaImovelRural = (ArrayList<Imovel>) leArq.readObject();
             leArq.close();
             
             arquivo = new FileInputStream("imoveisProp.tmp");
-            leArq = new ObjectInputStream(arquivo);
+            leArq = new SafeObjectInputStream(arquivo);
             listaImovelProposta = (ArrayList<Imovel>) leArq.readObject();
             leArq.close();
             
             arquivo = new FileInputStream("imoveisVend.tmp");
-            leArq = new ObjectInputStream(arquivo);
+            leArq = new SafeObjectInputStream(arquivo);
             listaImovelVendido = (ArrayList<Imovel>) leArq.readObject();
             leArq.close();
             

@@ -9,13 +9,14 @@ import Model.Corretor;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.ObjectInputStream;
+import Model.SafeObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
 
 /**
  *
- * @author lucas
+ * @author lucasrennok
  */
 public class ControleCorretor {
     private ArrayList<Corretor> listaCorretor = new ArrayList<Corretor>();
@@ -46,7 +47,7 @@ public class ControleCorretor {
         //Parada com arquivo
         try{
             FileInputStream arquivo = new FileInputStream("corretores.tmp");
-            ObjectInputStream leArq = new ObjectInputStream(arquivo);
+            ObjectInputStream leArq = new SafeObjectInputStream(arquivo);
             listaCorretor = (ArrayList<Corretor>) leArq.readObject();
             leArq.close();
         }catch(Exception ex){

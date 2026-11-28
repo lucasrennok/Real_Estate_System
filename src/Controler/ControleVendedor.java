@@ -9,6 +9,7 @@ import Model.Vendedor;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.ObjectInputStream;
+import Model.SafeObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -16,7 +17,7 @@ import javax.swing.JOptionPane;
 
 /**
  *
- * @author lucas
+ * @author lucasrennok
  */
 public class ControleVendedor implements Serializable{
     private ArrayList<Vendedor> listaVendedor = new ArrayList<Vendedor>();
@@ -53,7 +54,7 @@ public class ControleVendedor implements Serializable{
         //Parada com arquivo
         try{
             FileInputStream arquivo = new FileInputStream("vendedores.tmp");
-            ObjectInputStream leArq = new ObjectInputStream(arquivo);
+            ObjectInputStream leArq = new SafeObjectInputStream(arquivo);
             listaVendedor = (ArrayList<Vendedor>) leArq.readObject();
             leArq.close();
         }catch(Exception ex){
