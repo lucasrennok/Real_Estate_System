@@ -1,0 +1,10 @@
+# Artefatos de build do NetBeans/Ant
+/build/
+/dist/
+*.class
+
+# Dados serializados da aplicação (não versionar)
+*.tmp
+
+# Configuração privada/local do NetBeans (expõe caminhos da máquina)
+nbproject/private/
