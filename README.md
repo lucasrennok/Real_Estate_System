@@ -1,32 +1,59 @@
-# :office: Real Estate System / Sistema de Imobiliária
-Real estate system - Final Object Oriented Work
+# :office: Sistema de Imobiliária
 
-**PT/BR:** Sistema de uma imobiliária - Trabalho Final de Orientada a Objetos
+Sistema desktop de uma **imobiliária**, feito como **trabalho final de
+Programação Orientada a Objetos**. Permite cadastrar corretores, vendedores,
+compradores e imóveis, manter um catálogo, agendar visitas, registrar propostas
+e gerar relatórios por período.
 
-**Gif:**
+Feito em **Java (Swing)** com arquitetura **MVC**, no NetBeans/Ant.
 
 ![executing](/executing.gif)
 
-## :mortar_board: How it works / Como isso funciona
+## :jigsaw: Arquitetura (MVC)
 
-A system for a real estate company, this system controls the data of several registrations made and keeps the properties in a catalog where something can be selected and scheduled or the purchase can be made.
-There is a module in the program for consultations to analyze the data according to a period.
-A lot of things can be managed by the system.
+```
+src/
+  Model/        # entidades (Pessoa, Corretor, Vendedor, Comprador, Imovel,
+                #  Proposta, Visita) + utilidades e persistência
+  View/         # telas Swing (classes "Limite...")
+  Controler/    # regras e orquestração (classes "Controle...")
+  TestaImpl.java  # ponto de entrada (main)
+```
 
-> _The system was made and was executed using NetBeans 8.2_
+A persistência é feita por **serialização Java**: cada lista de objetos é gravada
+em um arquivo `.tmp` e lida de volta na inicialização.
 
-**PT/BR:** Um sistema para uma imobiliária, esse sistema controla os dados de diversos cadastros feitos e mantém os imóveis em um catálogo por onde pode ser selecionado e agendado algo ou realizar a compra.
-Existe um módulo no programa para consultas para que seja analisado os dados de acordo com um período.
-Muitas coisas podem ser administradas pelo sistema.
+## :hammer_and_wrench: Como compilar e rodar
 
-> _O sistema foi feito e executado utilizando o NetBeans 8.2_
+É um projeto **NetBeans + Ant**. A forma mais simples:
 
-#### :phone: Doubts / Dúvidas
+1. Abra a pasta no **NetBeans** (8.2 ou mais novo) como projeto.
+2. Clique em **Run** (a classe principal é `TestaImpl`).
 
-**:email: Any questions about the program, errors found or any suggestions**
-- Contact me, please.
+Pela linha de comando (sem NetBeans):
 
-**:email: Qualquer dúvida sobre o programa, erro encontrado ou alguma sugestão:**
-- Contate-me, por favor.
+```sh
+# compilar
+mkdir -p build/classes
+javac -d build/classes $(find src -name "*.java")
 
-Thank you, :grin:
+# rodar (precisa da pasta de imagens no classpath)
+java -cp build/classes:src TestaImpl
+```
+
+> Requer **JDK 8+**. O projeto tem como alvo o Java 8.
+
+## :shield: Segurança
+
+A leitura dos arquivos `.tmp` usa um **`SafeObjectInputStream`** que só permite
+desserializar classes de pacotes conhecidos (`Model`, `java.util`, `java.lang`,
+`java.time`). Isso mitiga a **desserialização de dados não confiáveis
+(CWE-502)** — se um `.tmp` for adulterado com um objeto de outra classe, a
+leitura é rejeitada em vez de instanciá-lo.
+
+## :open_file_folder: Observações
+
+- Os arquivos `.tmp` (dados), a pasta `build/` e o `dist/` são gerados pela
+  aplicação/compilação e **não são versionados** (veja o `.gitignore`).
+- Os cadastros de exemplo (nomes e e-mails em `ControlePrincipal`/`TestaImpl`)
+  são **fictícios**, só para demonstração.
